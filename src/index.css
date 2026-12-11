@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 26% 5%;
+    --foreground: 210 22% 94%;
+    --card: 220 22% 8%;
+    --card-foreground: 210 22% 94%;
+    --popover: 220 24% 9%;
+    --popover-foreground: 210 22% 94%;
+    --primary: 165 72% 45%;
+    --primary-foreground: 220 40% 6%;
+    --secondary: 220 18% 12%;
+    --secondary-foreground: 210 20% 92%;
+    --muted: 220 18% 11%;
+    --muted-foreground: 215 15% 62%;
+    --accent: 220 18% 14%;
+    --accent-foreground: 210 22% 94%;
+    --destructive: 0 70% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 158 64% 45%;
+    --warning: 38 92% 55%;
+    --border: 220 16% 16%;
+    --input: 220 16% 17%;
+    --ring: 165 72% 45%;
+    --chart-1: 165 72% 45%;
+    --chart-2: 200 80% 55%;
+    --chart-3: 38 92% 55%;
+    --chart-4: 280 65% 62%;
+    --chart-5: 0 70% 60%;
+    --radius: 0.9rem;
+    --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 220 24% 6%;
+    --sidebar-foreground: 210 20% 88%;
+    --sidebar-primary: 165 72% 45%;
+    --sidebar-primary-foreground: 220 40% 6%;
+    --sidebar-accent: 220 18% 12%;
+    --sidebar-accent-foreground: 210 22% 94%;
+    --sidebar-border: 220 16% 14%;
+    --sidebar-ring: 165 72% 45%;
+  }
+
+  .dark {
+    --background: 220 26% 5%;
+    --foreground: 210 22% 94%;
+    --card: 220 22% 8%;
+    --card-foreground: 210 22% 94%;
+    --popover: 220 24% 9%;
+    --popover-foreground: 210 22% 94%;
+    --primary: 165 72% 45%;
+    --primary-foreground: 220 40% 6%;
+    --secondary: 220 18% 12%;
+    --secondary-foreground: 210 20% 92%;
+    --muted: 220 18% 11%;
+    --muted-foreground: 215 15% 62%;
+    --accent: 220 18% 14%;
+    --accent-foreground: 210 22% 94%;
+    --destructive: 0 70% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 158 64% 45%;
+    --warning: 38 92% 55%;
+    --border: 220 16% 16%;
+    --input: 220 16% 17%;
+    --ring: 165 72% 45%;
+    --chart-1: 165 72% 45%;
+    --chart-2: 200 80% 55%;
+    --chart-3: 38 92% 55%;
+    --chart-4: 280 65% 62%;
+    --chart-5: 0 70% 60%;
+    --radius: 0.9rem;
+    --sidebar-background: 220 24% 6%;
+    --sidebar-foreground: 210 20% 88%;
+    --sidebar-primary: 165 72% 45%;
+    --sidebar-primary-foreground: 220 40% 6%;
+    --sidebar-accent: 220 18% 12%;
+    --sidebar-accent-foreground: 210 22% 94%;
+    --sidebar-border: 220 16% 14%;
+    --sidebar-ring: 165 72% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(900px 520px at 8% -12%, hsl(165 72% 45% / 0.1), transparent 62%),
+      radial-gradient(760px 420px at 92% -6%, hsl(200 80% 55% / 0.07), transparent 58%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(165 72% 45% / 0.28);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(220 16% 22%);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(220 16% 30%);
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  .panel {
+    @apply rounded-2xl border border-border/70 bg-card/70 backdrop-blur-sm;
+  }
+  .hairline {
+    @apply border-border/60;
+  }
+  .mono-label {
+    @apply font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
